@@ -44,7 +44,7 @@
       <p id="video-status" class="small" role="status"></p>
       <button class="secondary wide" id="show-dedication" type="button">Preskočiť na venovanie</button>
     </div>
-    <div id="video-missing" class="hidden"><p class="subtitle">Video čoskoro pribudne. Zatiaľ si môžeš prečítať venovanie a otvoriť naše fotografie.</p><button id="continue" class="wide" type="button">Pozrieť venovanie ♥</button></div>
+    <div id="video-missing" class="hidden"><p class="subtitle">Pokračuj na venovanie a naše spoločné fotografie.</p><button id="continue" class="wide" type="button">Pozrieť venovanie ♥</button></div>
   </section>
   <section id="ending" class="hidden">
     <div class="tiny">30 rokov • mnoho zážitkov</div>
@@ -54,7 +54,6 @@
     <div class="line"></div>
     <div class="actions">
       <a id="photos" class="button wide hidden" href="#" target="_blank" rel="noopener noreferrer">Pozrieť naše spoločné spomienky ↗</a>
-      <p id="photos-missing" class="small">Fotografie pribudnú čoskoro.</p>
       <button id="replay" type="button" class="secondary wide">Znova prehrať prekvapenie</button>
     </div>
   </section>
@@ -87,7 +86,7 @@ $('unlock-form').addEventListener('submit',async e=>{
   data=JSON.parse(new TextDecoder().decode(plain));
   $('greeting').textContent=data.greeting||'';
   const dedication=$('dedication');dedication.replaceChildren();for(const para of (data.dedication||'').split(/\n\s*\n/).filter(Boolean)){const el=document.createElement('p');el.textContent=para;dedication.appendChild(el);}
-  if(data.photos && /^https:\/\//i.test(data.photos)){$('photos').href=data.photos;$('photos').classList.remove('hidden');$('photos-missing').classList.add('hidden');}
+  if(data.photos && /^https:\/\//i.test(data.photos)){$('photos').href=data.photos;$('photos').classList.remove('hidden');}
   if(data.video){$('video-present').classList.remove('hidden');$('video-missing').classList.add('hidden');$('video-status').textContent='Pripravujem video…';show('surprise');
    try{const response=await fetch('./video.enc');if(!response.ok)throw Error('Na serveri chýba video.enc');
     const enc=await response.arrayBuffer();const buf=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(data.videoNonce),additionalData:new TextEncoder().encode('barbi30-video-v1')},cryptoKey,enc);
