@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="sk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="referrer" content="no-referrer">
+  <title>Pre Barbi | 30 rokov spomienok</title>
+  <style>
+    :root{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:#4a2535;background:#f8f1f0}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 8% 12%,#f3d9d5 0,transparent 34%),radial-gradient(circle at 90% 85%,#ebd4df 0,transparent 35%),#f8f1f0;display:grid;place-items:center;padding:22px}
+    .shell{width:min(100%,520px);background:#fffaf9;border:1px solid #efdeda;box-shadow:0 24px 75px rgba(100,50,67,.12);padding:clamp(23px,6vw,45px);border-radius:24px;text-align:center;position:relative;overflow:hidden}
+    .shell:before{content:'✦';position:absolute;top:15px;right:26px;font-size:26px;color:#dcafba}.tiny{text-transform:uppercase;letter-spacing:.25em;font-size:11px;font-weight:700;color:#a2677a}.heading-second{font-size:.77em}h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:clamp(33px,8vw,52px);line-height:1.12;margin:18px 0 12px;color:#742b4f}.subtitle{line-height:1.75;color:#805d69;margin:0 auto 25px;max-width:380px}.balloon{font-family:Georgia,serif;font-size:95px;line-height:1;letter-spacing:-7px;color:#a64e70;margin:12px auto 4px}.line{height:1px;background:linear-gradient(to right,transparent,#e0b9c5,transparent);margin:26px 0}
+    .field{text-align:left;margin:18px 0}.field label{display:block;font-size:13px;font-weight:650;margin-bottom:8px;color:#693a4f}.field input{width:100%;padding:14px 15px;border:1px solid #e4cbd3;background:#fff;border-radius:12px;font:inherit;color:#4a2535;outline:none}.field input:focus{border-color:#b05b79;box-shadow:0 0 0 3px #f4dce6}.hint{display:block;font-size:11px;color:#956d7b;margin-top:6px}
+    button,.button{font:inherit;font-weight:650;cursor:pointer;background:#85385c;color:white;border:0;border-radius:12px;padding:14px 21px;display:inline-flex;justify-content:center;align-items:center;text-decoration:none;min-height:49px;transition:background .15s,transform .15s}button:hover,.button:hover{background:#682746}button:active{transform:translateY(1px)}button:disabled{opacity:.55;cursor:wait}.wide{width:100%}.secondary{background:transparent;color:#85385c;border:1px solid #bb8ca1}.secondary:hover{background:#f8e9ef}.small{font-size:12px;color:#956d7b;line-height:1.6;margin-top:20px}.error{color:#a32249;background:#fff0f2;border:1px solid #f1cad4;padding:11px;border-radius:10px;font-size:13px;margin:12px 0;text-align:left}.hidden{display:none!important}.heart{font-size:37px;color:#b45477;margin:0 0 8px}video{display:block;width:100%;border-radius:14px;background:#28171f;max-height:360px}.video-wrap{margin:20px 0}.dedication{font-size:16px;line-height:1.8;color:#654b59;margin:22px 0}.dedication p{margin:0 0 18px}.dedication p:last-child{font-family:Georgia,serif;font-style:italic;color:#8b5870}.dedication p:nth-last-child(2){font-weight:700;color:#713d55}.actions{display:grid;gap:12px;margin-top:20px}.spinner{font-size:12px;color:#805d69}.footer{margin-top:24px;color:#b68b9b;font-size:11px}
+  </style>
+</head>
+<body>
+<main class="shell">
+  <section id="lock">
+    <div class="tiny">malé tajomstvo • veľké spomienky</div>
+    <div class="balloon" aria-hidden="true">30</div>
+    <h1>Pre Barbi<br><span class="heading-second">k 30. narodeninám</span></h1>
+    <div class="line"></div>
+    <form id="unlock-form">
+      <div class="field"><label for="birthday">1. Kedy si sa narodila?</label><input id="birthday" placeholder="DD.MM.RRRR" autocomplete="off" inputmode="numeric" required><span class="hint">Napr. 01.01.2000</span></div>
+      <div class="field"><label for="fullname">2. Aké je tvoje celé meno?</label><input id="fullname" placeholder="Meno a priezvisko" autocomplete="off" required></div>
+      <div class="field"><label for="animal">3. Z ktorého zvieraťa máš strach?</label><input id="animal" placeholder="Odpoveď" autocomplete="off" required></div>
+      <div id="error" class="error hidden" role="alert"></div>
+      <button id="unlock-btn" class="wide" type="submit">Odomknúť prekvapenie ♥</button>
+      
+    </form>
+  </section>
+  <section id="surprise" class="hidden">
+    <div class="tiny">všetko najlepšie k narodeninám</div>
+    <div class="heart" aria-hidden="true">♥</div>
+    <h1>Naše spoločné spomienky</h1>
+    <p id="greeting" class="subtitle"></p>
+    <div class="line"></div>
+    <div id="video-present" class="hidden">
+      <p class="subtitle">Niektoré chvíle stoja za to, aby sme si ich pripomenuli.</p>
+      <div class="video-wrap"><video id="player" controls playsinline preload="none" controlsList="nodownload"></video></div>
+      <p id="video-status" class="small" role="status"></p>
+      <button class="secondary wide" id="show-dedication" type="button">Preskočiť na venovanie</button>
+    </div>
+    <div id="video-missing" class="hidden"><p class="subtitle">Pokračuj na venovanie a naše spoločné fotografie.</p><button id="continue" class="wide" type="button">Pozrieť venovanie ♥</button></div>
+  </section>
+  <section id="ending" class="hidden">
+    <div class="tiny">30 rokov • mnoho zážitkov</div>
+    <div class="heart" aria-hidden="true">♥</div>
+    <h1>Barbi, všetko najlepšie k 30. narodeninám! ❤️</h1>
+    <div id="dedication" class="dedication"></div>
+    <div class="line"></div>
+    <div class="actions">
+      <a id="photos" class="button wide hidden" href="#" target="_blank" rel="noopener noreferrer">Pozrieť naše spoločné spomienky ↗</a>
+      <button id="replay" type="button" class="secondary wide">Znova prehrať prekvapenie</button>
+    </div>
+  </section>
+  <div class="footer">Vyrobené špeciálne pre teba ✦</div>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const b64=str=>Uint8Array.from(atob(str),ch=>ch.charCodeAt(0));
+const norm=str=>str.trim().toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ');
+const show=id=>{for(const section of ['lock','surprise','ending'])$(section).classList.toggle('hidden',section!==id);window.scrollTo(0,0)};
+let data=null,cryptoKey=null,videoUrl=null;
+function ending(){if($('player'))$('player').pause();show('ending')}
+$('continue').onclick=ending;$('show-dedication').onclick=ending;
+$('replay').onclick=()=>{show('surprise');if(videoUrl){$('player').currentTime=0;$('player').play().catch(()=>{});}};
+$('player').onended=ending;
+$('unlock-form').addEventListener('submit',async e=>{
+ e.preventDefault();$('error').classList.add('hidden');$('unlock-btn').disabled=true;$('unlock-btn').textContent='Odomykám…';
+ try {
+  if(!window.crypto?.subtle)throw Error('Táto stránka potrebuje HTTPS. Otvor ju cez GitHub Pages.');
+  const res=await fetch('./obsah.json',{cache:'no-store'});if(!res.ok)throw Error('Chýba obsah.json. Nahraj ho spolu s index.html.');
+  const obj=await res.json();
+  const date=$('birthday').value.replace(/\D/g,'');
+  const phrase=[date,norm($('fullname').value),norm($('animal').value)].join('|');
+  const material=await crypto.subtle.importKey('raw',new TextEncoder().encode(phrase),'PBKDF2',false,['deriveKey']);
+  cryptoKey=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(obj.salt),iterations:obj.iterations,hash:'SHA-256'},material,{name:'AES-GCM',length:256},false,['decrypt']);
+  let plain;
+  try { plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(obj.nonce),additionalData:new TextEncoder().encode('barbi30-page-v1')},cryptoKey,b64(obj.payload)); }
+  catch { throw Error('Niektorá odpoveď nesedí. Skontroluj dátum, meno a zviera.'); }
+  data=JSON.parse(new TextDecoder().decode(plain));
+  $('greeting').textContent=data.greeting||'';
+  const dedication=$('dedication');dedication.replaceChildren();for(const para of (data.dedication||'').split(/\n\s*\n/).filter(Boolean)){const el=document.createElement('p');el.textContent=para;dedication.appendChild(el);}
+  if(data.photos && /^https:\/\//i.test(data.photos)){$('photos').href=data.photos;$('photos').classList.remove('hidden');}
+  if(data.video){$('video-present').classList.remove('hidden');$('video-missing').classList.add('hidden');$('video-status').textContent='Pripravujem video…';show('surprise');
+   try{const response=await fetch('./video.enc');if(!response.ok)throw Error('Na serveri chýba video.enc');
+    const enc=await response.arrayBuffer();const buf=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(data.videoNonce),additionalData:new TextEncoder().encode('barbi30-video-v1')},cryptoKey,enc);
+    if(videoUrl)URL.revokeObjectURL(videoUrl);videoUrl=URL.createObjectURL(new Blob([buf],{type:data.videoMime||'video/mp4'}));$('player').src=videoUrl;$('player').load();$('video-status').textContent='Stlač prehrávanie videa.';
+   }catch(error){$('video-status').textContent='Video sa nepodarilo načítať. Môžeš pokračovať na venovanie.';}
+  }else{$('video-present').classList.add('hidden');$('video-missing').classList.remove('hidden');show('surprise');}
+ }catch(error){$('error').textContent=error.message||'Nastala chyba.';$('error').classList.remove('hidden');}
+ finally{$('unlock-btn').disabled=false;$('unlock-btn').textContent='Odomknúť prekvapenie ♥';}
+});
+</script>
+</body>
+</html>
